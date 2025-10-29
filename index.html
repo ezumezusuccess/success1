@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success Onyebuchi Ezumezu - Web & Cyber Specialist & Athlete</title>
+
+    <style>
+        /* --- Internal CSS (Combined style.css) --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.7;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        h1, h2, h3 {
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        a {
+            text-decoration: none;
+            color: #007bff;
+        }
+
+        ul {
+            list-style-type: none;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .content-section {
+            padding: 60px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .content-section.dark-bg {
+            background-color: #333;
+            color: #fff;
+            border-radius: 8px;
+            margin-top: 30px;
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #007bff;
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 16px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            border: none; /* Added for button appearance */
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        /* --- Navigation Bar --- */
+        nav {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            min-height: 8vh;
+            background-color: #222;
+            color: white;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .logo a {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-around;
+            width: 50%; /* Adjusted width for more links */
+        }
+
+        .nav-links li {
+            margin-bottom: 0;
+        }
+
+        .nav-links a {
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 10px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #007bff;
+        }
+
+        .burger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .burger div {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            height: 90vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1517694712202-14dd9e38f75b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 0 20px;
+            margin-top: 8vh;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .hero-content h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* --- Services Section --- */
+        .services-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            text-align: left;
+        }
+
+        .service-box {
+            flex-basis: 45%;
+            background: #444;
+            padding: 25px;
+            border-radius: 8px;
+            min-width: 280px;
+        }
+
+        .service-box h3 {
+            color: #007bff;
+        }
+
+        /* --- Contact/About/Game Sections styling for anchor links --- */
+        .page-title {
+            padding-top: 100px;
+        }
+
+        /* Contact Section */
+        #contact-section .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            text-align: left;
+        }
+        
+        /* *** STYLED FOR LARGER CONTACT FORM (INBOX BOX) ***
+        */
+        #contact-section .contact-form {
+            flex: 3; /* Increased flexibility to take more space */
+            min-width: 350px; /* Ensures it's larger on smaller screens */
+        }
+        
+        #contact-section .contact-details {
+            flex: 1;
+            min-width: 250px;
+            background: #e9e9e9;
+            padding: 20px;
+            border-radius: 8px;
+            color: #333;
+        }
+        #contact-section .contact-form label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: white; /* Ensures labels are visible on dark background */
+        }
+        #contact-section .contact-form input,
+        #contact-section .contact-form textarea {
+            width: 100%;
+            padding: 14px; /* Increased padding */
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        #contact-section .contact-form textarea {
+            min-height: 150px; /* Makes the message box larger */
+        }
+        #contact-section .contact-form button {
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        /* Game Section */
+        .game-controls {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            font-size: 18px;
+        }
+        .game-controls select {
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .game-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 0 60px 0;
+        }
+        #gameCanvas {
+            background: #111;
+            border: 4px solid #333;
+            border-radius: 8px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #222;
+            color: #ccc;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        footer p {
+            margin-bottom: 5px;
+        }
+
+        footer a {
+            color: #fff;
+        }
+
+        /* --- WhatsApp Button --- */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- Responsive (Mobile) --- */
+        @media screen and (max-width: 768px) {
+            body {
+                overflow-x: hidden;
+            }
+
+            .nav-links {
+                position: absolute;
+                right: 0;
+                height: 92vh;
+                top: 8vh;
+                background-color: #222;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                width: 60%;
+                transform: translateX(100%);
+                transition: transform 0.5s ease-in;
+            }
+
+            .nav-links li {
+                opacity: 0;
+            }
+
+            .burger {
+                display: block;
+            }
+
+            .nav-active {
+                transform: translateX(0%);
+            }
+
+            @keyframes navLinkFade {
+                from {
+                    opacity: 0;
+                    transform: translateX(50px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateX(0px);
+                }
+            }
+
+            .toggle .line1 {
+                transform: rotate(-45deg) translate(-5px, 6px);
+            }
+            .toggle .line2 {
+                opacity: 0;
+            }
+            .toggle .line3 {
+                transform: rotate(45deg) translate(-5px, -6px);
+            }
+
+            .hero-content h1 {
+                font-size: 36px;
+            }
+            .hero-content h2 {
+                font-size: 24px;
+            }
+            .service-box {
+                flex-basis: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="#home">Success O. Ezumezu</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Me</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#game">Game Center</a></li>
+            </ul>
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Where Digital Speed Meets Digital Security</h1>
+                <h2>Success Onyebuchi Ezumezu</h2>
+                <p>Web Developer | Cybersecurity Specialist | Professional Athlete</p>
+                <a href="#contact" class="cta-button">Let's Work Together</a>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>The Athlete's Edge in Technology</h2>
+            <p>
+                In the world of professional sports, success is a game of inches, milliseconds, and flawless strategy. As a **professional football player** and **sprinter**, I live by the principles of discipline, peak performance, and relentless pursuit of goals. I bring that exact same intensity, precision, and drive to the digital world.
+            </p>
+            <p>
+                My name is <strong>Success Onyebuchi Ezumezu</strong>, and I don't just build websites or secure networks. I build digital experiences that are fast, strategic, and impenetrable. When you work with me, you aren't just hiring a developer; you're gaining a partner who understands that **speed wins**, **defense is critical**, and **strategy is everything**.
+            </p>
+        </section>
+
+        <section class="content-section dark-bg">
+            <h2>My Professional Services</h2>
+            <div class="services-container">
+                <div class="service-box">
+                    <h3>🚀 Blazing-Fast Web Development</h3>
+                    <p>
+                        As a sprinter, I hate being slow. Your website shouldn't be slow either. I build modern, responsive, and lightning-fast websites that capture your audience and convert visitors into clients. From sleek landing pages to complex e-commerce solutions, I deliver clean code and pixel-perfect design that works flawlessly on every device.
+                    </p>
+                </div>
+                <div class="service-box">
+                    <h3>🛡️ Elite Cybersecurity Specialization</h3>
+                    <p>
+                        As a football player, I understand the importance of a strong defense. In the digital age, your data is your most valuable asset. I am your defensive line. I specialize in identifying vulnerabilities, securing networks, and implementing robust security protocols to protect your business from modern threats. I don't just fix problems; I anticipate them.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Why Partner With Me? It's a Different Ball Game.</h2>
+            <p>Clients choose me because I offer a unique blend of skills that no one else can.</p>
+            <ul>
+                <li>
+                    <strong>Discipline & Focus:</strong> The daily grind of an athlete requires unparalleled focus. I bring that same meticulous attention to detail to every line of code and every security audit.
+                </li>
+                <li>
+                    <strong>Speed & Efficiency:</strong> The sprinter's mindset means I'm obsessed with optimization. I build websites that load instantly and deliver projects on time, every time.
+                </li>
+                <li>
+                    <strong>Strategy & Vision:</strong> A good football player sees the whole field. A good developer sees the entire project lifecycle. I don't just build what you ask for; I help you plan the winning play for your business.
+                </li>
+                <li>
+                    <strong>Resilience:</strong> In sports, you get knocked down. You get back up. In tech, you hit bugs and complex challenges. I have the resilience to power through any obstacle and deliver a solution.
+                </li>
+            </ul>
+            <p>
+                Your business needs more than just a technician. It needs a competitor. It needs someone who is trained to win. I am ready to bring my A-game to your team. Let's move past the competition and build something truly exceptional.
+            </p>
+        </section>
+
+        <section id="about" class="content-section dark-bg page-title">
+            <h1>My Story: From the Pitch to the Pixels</h1>
+            <p>My life is defined by two seemingly different worlds: the raw, explosive energy of the athletic field and the intricate, logical world of technology. </p>
+
+            <h2>The Philosophy: The Athlete's C.O.D.E.</h2>
+            <p>I believe my unique background creates a powerful, unique philosophy for my business. I call it the Athlete's C.O.D.E.:</p>
+            <ul>
+                <li><strong>C</strong>ompete: I treat every project as a competition. We play to win against your rivals.</li>
+                <li><strong>O</strong>ptimize: I relentlessly pursue performance, shaving off milliseconds in code just like on the track.</li>
+                <li><strong>D</strong>efend: I build with a security-first mindset, ensuring your digital assets are a fortress.</li>
+                <li><strong>E</strong>xecute: A great plan is useless without flawless execution. On game day, and on project deadlines, I deliver.</li>
+            </ul>
+            <a href="#contact" class="cta-button">Ready for a Champion's Work Ethic?</a>
+        </section>
+
+        <section id="game" class="content-section page-title">
+            <h1>Game Center: The Endless Avalon Racer</h1>
+            <p>A little taste of the speed and reaction time I bring to my work. Use your <strong>Left and Right Arrow Keys</strong> to dodge the obstacles and score! </p>
+
+            <div class="game-controls">
+                <label for="car-color">Choose Car Color:</label>
+                <select id="car-color">
+                    <option value="#007bff">Blue (Default)</option>
+                    <option value="#FF4500">Orange</option>
+                    <option value="#008000">Green</option>
+                    <option value="#B22222">Red</option>
+                    <option value="#A9A9A9">Gray</option>
+                </select>
+            </div>
+
+            <div class="game-container">
+                <canvas id="gameCanvas" width="480" height="600"></canvas>
+            </div>
+            <p>This simple game demonstrates the power of JavaScript and the commitment to building engaging, interactive experiences, whether it's a game or a high-performance business application.</p>
+        </section>
+
+        <section id="contact" class="content-section dark-bg page-title" id="contact-section">
+            <h1>Let's Build Something Unstoppable</h1>
+            <p>I'm available for freelance projects and new job opportunities. Reach out using the details below.</p>
+            <div class="contact-container">
+                <div class="contact-form">
+                    <h3>Send Me a Message</h3>
+                    
+                    <form <form action="https://formsubmit.co/https://formsubmit.co/el/confirm/fdd1ef965549800a76820b07d117805c" method="POST" />>
+                        
+                        <input type="hidden" name="_next" value="https://ezumezusuccess.com/thanks.html" />
+
+                        <label for="name">Your Name:</label>
+                        <input type="text" id="name" name="name" required>
+
+                        <label for="_replyto">Your Email:</label>
+                        <input type="email" id="email" name="_replyto" required>
+
+                        <label for="subject">Subject:</label>
+                        <input type="text" id="subject" name="subject" required value="Job/Project Inquiry for Success O. Ezumezu">
+
+                        <label for="message">Your Message:</label>
+                        <textarea id="message" name="message" rows="8" required></textarea>
+
+                        <button type="submit" class="cta-button">Send Message Directly</button>
+                    </form>
+                </div>
+                <div class="contact-details">
+                    <h3>Or Reach Me Directly</h3>
+                    <p>
+                        <strong>Email:</strong><br>
+                        <a href="mailto:ezumezusuccess@gmail.com">ezumezusuccess@gmail.com</a>
+                    </p>
+                    <p>
+                        <strong>Phone / WhatsApp:</strong><br>
+                        <a href="tel:08054707603">08054707603</a>
+                    </p>
+                    <p>
+                        <strong>WhatsApp Quick Link:</strong><br>
+                        <a href="https://wa.me/2348054707603" target="_blank" class="cta-button">Click to Chat on WhatsApp</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Success Onyebuchi Ezumezu. All rights reserved.</p>
+        <p>Email: <a href="mailto:ezumezusuccess@gmail.com">ezumezusuccess@gmail.com</a> | Phone: <a href="tel:08054707603">08054707603</a></p>
+    </footer>
+
+    <a href="https://wa.me/2348054707603" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-whatsapp"></i>
+      
+    </a>
+
+    <script>
+        // --- Internal JavaScript (Combined script.js and game.js) ---
+
+        // 1. Navigation Bar Logic 
+        const navSlide = () => {
+            const burger = document.querySelector('.burger');
+            const nav = document.querySelector('.nav-links');
+            const navLinks = document.querySelectorAll('.nav-links li');
+
+            burger.addEventListener('click', () => {
+                // Toggle Nav
+                nav.classList.toggle('nav-active');
+
+                // Animate Links
+                navLinks.forEach((link, index) => {
+                    if (link.style.animation) {
+                        link.style.animation = '';
+                    } else {
+                        // Apply animation delay for staggered effect
+                        link.style.animation = `navLinkFade 0.5s ease forwards ${index / 7 + 0.3}s`;
+                    }
+                });
+
+                // Burger Animation
+                burger.classList.toggle('toggle');
+            });
+        }
+        navSlide();
+
+        // 2. Car Racing Game Logic 
+        const canvas = document.getElementById('gameCanvas');
+
+        if (canvas) {
+            const ctx = canvas.getContext('2d');
+            const colorSelector = document.getElementById('car-color');
+
+            // Game variables
+            let score = 0;
+            // *** SPEED REDUCED HERE ***
+            let gameSpeed = 3; // Reduced vertical speed for a playable game
+            let obstacleTimer = 0;
+            let obstacleInterval = 100;
+            let isGameOver = false;
+
+            // Player (Car)
+            const player = {
+                x: canvas.width / 2 - 25,
+                y: canvas.height - 70,
+                width: 40,
+                height: 60,
+                color: colorSelector.value, 
+                // *** SPEED REDUCED HERE ***
+                speed: 15 // Reduced lateral movement speed
+            };
+
+            // Event listener to change player color
+            colorSelector.addEventListener('change', (e) => {
+                player.color = e.target.value;
+            });
+
+            // Obstacles
+            let obstacles = [];
+
+            // Input Handling (Arrow Keys)
+            let keys = {};
+            document.addEventListener('keydown', (e) => {
+                keys[e.key] = true;
+            });
+            document.addEventListener('keyup', (e) => {
+                keys[e.key] = false;
+            });
+
+            // Drawing the Avalon-style Car
+            function drawAvalon() {
+                const x = player.x;
+                const y = player.y;
+                const w = player.width;
+                const h = player.height;
+                
+                // 1. Main Body (Slightly rounded sedan body)
+                ctx.fillStyle = player.color;
+                ctx.fillRect(x, y + 10, w, h - 15);
+                
+                // 2. Cabin/Roof (Tapered top)
+                ctx.beginPath();
+                ctx.moveTo(x + 5, y + 10);
+                ctx.lineTo(x + w - 5, y + 10);
+                ctx.lineTo(x + w - 5, y + h - 45); // Rear roof peak
+                ctx.lineTo(x + 5, y + h - 45); // Front roof peak
+                ctx.closePath();
+                ctx.fill();
+
+                // 3. Windshield/Side Windows (Light color)
+                ctx.fillStyle = 'rgba(173, 216, 230, 0.8)'; // Light blue/glass color
+                ctx.fillRect(x + 8, y + 12, w - 16, h - 50);
+
+                // 4. Headlights (Front bumper area)
+                ctx.fillStyle = 'yellow';
+                ctx.fillRect(x, y + h - 5, 5, 5);
+                ctx.fillRect(x + w - 5, y + h - 5, 5, 5);
+
+                // 5. Wheels (Black circles, stylized)
+                ctx.fillStyle = '#000000';
+                ctx.beginPath();
+                // Front Wheel
+                ctx.arc(x + 8, y + h - 2, 4, 0, Math.PI * 2);
+                // Back Wheel
+                ctx.arc(x + w - 8, y + h - 2, 4, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            function updatePlayer() {
+                if (keys['ArrowLeft'] && player.x > 0) {
+                    player.x -= player.speed;
+                }
+                if (keys['ArrowRight'] && player.x < canvas.width - player.width) {
+                    player.x += player.speed;
+                }
+            }
+
+            function handleObstacles() {
+                // Add new obstacle
+                if (obstacleTimer > obstacleInterval) {
+                    let randomX = Math.random() * (canvas.width - 40);
+                    obstacles.push({
+                        x: randomX,
+                        y: -50,
+                        width: 40,
+                        height: 40,
+                        color: 'red'
+                    });
+                    obstacleTimer = 0;
+                    // Difficulty increase
+                    if (obstacleInterval > 30) {
+                        obstacleInterval -= 0.1;
+                    }
+                    if (gameSpeed < 10) { // Max speed capped at 10 for a challenging but fair game
+                        gameSpeed += 0.005;
+                    }
+                } else {
+                    obstacleTimer++;
+                }
+
+                // Move and draw obstacles
+                for (let i = 0; i < obstacles.length; i++) {
+                    obstacles[i].y += gameSpeed;
+                    ctx.fillStyle = obstacles[i].color;
+                    ctx.fillRect(obstacles[i].x, obstacles[i].y, obstacles[i].width, obstacles[i].height);
+                }
+
+                // Remove obstacles that are off-screen
+                obstacles = obstacles.filter(obstacle => obstacle.y < canvas.height);
+            }
+
+            function checkCollisions() {
+                for (let i = 0; i < obstacles.length; i++) {
+                    let obs = obstacles[i];
+                    // Collision detection
+                    if (
+                        player.x < obs.x + obs.width &&
+                        player.x + player.width > obs.x &&
+                        player.y < obs.y + obs.height &&
+                        player.y + player.height > obs.y
+                    ) {
+                        isGameOver = true;
+                    }
+                }
+            }
+
+            function drawScore() {
+                ctx.fillStyle = 'white';
+                ctx.font = '24px Arial';
+                ctx.fillText('Score: ' + Math.floor(score), 20, 40);
+            }
+
+            function drawGameOver() {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                ctx.fillStyle = 'white';
+                ctx.font = '40px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('GAME OVER', canvas.width / 2, canvas.height / 2 - 40);
+
+                ctx.font = '24px Arial';
+                ctx.fillText('Final Score: ' + Math.floor(score), canvas.width / 2, canvas.height / 2);
+
+                ctx.font = '20px Arial';
+                ctx.fillText('Press "Enter" to restart', canvas.width / 2, canvas.height / 2 + 50);
+
+                ctx.textAlign = 'left';
+            }
+
+            function restartGame() {
+                score = 0;
+                gameSpeed = 3; // Reset to slow initial speed
+                obstacles = [];
+                obstacleTimer = 0;
+                obstacleInterval = 100;
+                player.x = canvas.width / 2 - 25;
+                isGameOver = false;
+                animate();
+            }
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && isGameOver) {
+                    restartGame();
+                }
+            });
+
+            // Main Game Loop
+            function animate() {
+                if (isGameOver) {
+                    drawGameOver();
+                    return;
+                }
+
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                handleObstacles();
+                updatePlayer();
+                drawAvalon(); 
+                checkCollisions();
+                drawScore();
+
+                score += 0.1;
+
+                requestAnimationFrame(animate);
+            }
+
+            // Start the game
+            setTimeout(animate, 500);
+        }
+    </script>
+</body>
+</html>
